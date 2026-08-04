@@ -105,7 +105,8 @@
 ## 🏆 Almas — Stats
 
 <p align="center">
-  <img src="github-stats.svg" alt="GitHub Stats" width="500">
+  <img src="https://github-readme-stats-dusky-pi-84.vercel.app/api?username=Christopher-Sch-dev&show_icons=true&theme=dark&bg_color=0d0d0f&title_color=ff8c00&text_color=a8a8a8&icon_color=8b0000&hide_border=true" alt="GitHub Stats" width="400">
+  <img src="https://github-readme-stats-dusky-pi-84.vercel.app/api/top-langs?username=Christopher-Sch-dev&layout=compact&theme=dark&bg_color=0d0d0f&title_color=ff8c00&text_color=a8a8a8&hide_border=true" alt="Top Languages" width="330">
 </p>
 
 <p align="center">
