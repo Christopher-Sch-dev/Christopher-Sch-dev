@@ -14,33 +14,36 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Generate stats SVG
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const { data: user } = await github.rest.users.getByUsername({ username: 'Christopher-Sch-dev' });
-            const { data: repos } = await github.rest.repos.listForUser({ username: 'Christopher-Sch-dev', per_page: 100, sort: 'updated' });
-            const publicRepos = repos.filter(r => !r.fork);
-            const totalStars = publicRepos.reduce((s, r) => s + r.stargazers_count, 0);
-            const totalForks = publicRepos.reduce((s, r) => s + r.forks_count, 0);
-            const totalSize = publicRepos.reduce((s, r) => s + r.size, 0);
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          USER=$(curl -sL -H "Authorization: token $GH_TOKEN" https://api.github.com/users/Christopher-Sch-dev)
+          REPOS=$(curl -sL -H "Authorization: token $GH_TOKEN" https://api.github.com/users/Christopher-Sch-dev/repos?per_page=100&sort=updated)
+          NAME=$(echo "$USER" | jq -r '.name // "Christopher"')
+          FOLLOWERS=$(echo "$USER" | jq -r '.followers // 0')
+          FOLLOWING=$(echo "$USER" | jq -r '.following // 0')
+          PUBLIC_REPOS=$(echo "$USER" | jq -r '.public_repos // 0')
+          STARS=$(echo "$REPOS" | jq '[.[] | select(.fork == false) | .stargazers_count] | add // 0')
+          FORKS=$(echo "$REPOS" | jq '[.[] | select(.fork == false) | .forks_count] | add // 0')
 
-            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="200" viewBox="0 0 500 200">
-              <rect width="500" height="200" fill="#0d0d0f" rx="10"/>
-              <text x="250" y="35" text-anchor="middle" fill="#ff8c00" font-size="20" font-weight="bold" font-family="system-ui">Almas — Stats</text>
-              <text x="30" y="75" fill="#a8a8a8" font-size="14" font-family="system-ui">Repositorios públicos</text>
-              <text x="250" y="75" text-anchor="end" fill="#ff8c00" font-size="14" font-weight="bold" font-family="system-ui">${publicRepos.length}</text>
-              <text x="30" y="105" fill="#a8a8a8" font-size="14" font-family="system-ui">Estrellas totales</text>
-              <text x="250" y="105" text-anchor="end" fill="#ff8c00" font-size="14" font-weight="bold" font-family="system-ui">${totalStars}</text>
-              <text x="30" y="135" fill="#a8a8a8" font-size="14" font-family="system-ui">Forks totales</text>
-              <text x="250" y="135" text-anchor="end" fill="#ff8c00" font-size="14" font-weight="bold" font-family="system-ui">${totalForks}</text>
-              <text x="30" y="165" fill="#a8a8a8" font-size="14" font-family="system-ui">Seguidores</text>
-              <text x="250" y="165" text-anchor="end" fill="#ff8c00" font-size="14" font-weight="bold" font-family="system-ui">${user.followers}</text>
-              <text x="30" y="195" fill="#a8a8a8" font-size="14" font-family="system-ui">Siguiendo</text>
-              <text x="250" y="195" text-anchor="end" fill="#ff8c00" font-size="14" font-weight="bold" font-family="system-ui">${user.following}</text>
-            </svg>`;
+          cat > github-stats.svg << 'SVGEOF'
+          <svg xmlns="http://www.w3.org/2000/svg" width="500" height="220" viewBox="0 0 500 220">
+            <rect width="500" height="220" fill="#0d0d0f" rx="10"/>
+            <text x="250" y="35" text-anchor="middle" fill="#ff8c00" font-size="20" font-weight="bold" font-family="system-ui">Almas — Stats</text>
+            <text x="30" y="75" fill="#a8a8a8" font-size="14" font-family="system-ui">Repositorios públicos</text>
+            <text x="470" y="75" text-anchor="end" fill="#ff8c00" font-size="14" font-weight="bold" font-family="system-ui">PUBLIC_REPOS</text>
+            <text x="30" y="105" fill="#a8a8a8" font-size="14" font-family="system-ui">Estrellas totales</text>
+            <text x="470" y="105" text-anchor="end" fill="#ff8c00" font-size="14" font-weight="bold" font-family="system-ui">STARS</text>
+            <text x="30" y="135" fill="#a8a8a8" font-size="14" font-family="system-ui">Forks totales</text>
+            <text x="470" y="135" text-anchor="end" fill="#ff8c00" font-size="14" font-weight="bold" font-family="system-ui">FORKS</text>
+            <text x="30" y="165" fill="#a8a8a8" font-size="14" font-family="system-ui">Seguidores</text>
+            <text x="470" y="165" text-anchor="end" fill="#ff8c00" font-size="14" font-weight="bold" font-family="system-ui">FOLLOWERS</text>
+            <text x="30" y="195" fill="#a8a8a8" font-size="14" font-family="system-ui">Siguiendo</text>
+            <text x="470" y="195" text-anchor="end" fill="#ff8c00" font-size="14" font-weight="bold" font-family="system-ui">FOLLOWING</text>
+          </svg>
+          SVGEOF
 
-            const fs = require('fs');
-            fs.writeFileSync('github-stats.svg', svg);
+          sed -i "s/PUBLIC_REPOS/$PUBLIC_REPOS/g; s/STARS/$STARS/g; s/FORKS/$FORKS/g; s/FOLLOWERS/$FOLLOWERS/g; s/FOLLOWING/$FOLLOWING/g" github-stats.svg
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
