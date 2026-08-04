@@ -2,8 +2,8 @@ name: Generate GitHub Stats SVG
 
 on:
   schedule:
-    - cron: '0 */6 * * *'   # cada 6 horas
-  workflow_dispatch:         # manual
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -12,9 +12,10 @@ jobs:
   stats:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - uses: cicirello/user-statistician@v1
         with:
-          custom_title: '🏆 Almas — Stats'
+          custom_title: 'Almas — Stats'
           custom_header_bg_color: '0d0d0f'
           custom_header_text_color: 'ff8c00'
           custom_content_bg_color: '0d0d0f'
