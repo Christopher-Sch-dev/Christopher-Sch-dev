@@ -15,7 +15,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: cicirello/user-statistician@main
         with:
-          custom_title: 'Almas — Stats'
+          custom-title: 'Almas — Stats'
           colors: dark
-          hide_border: true
-          image_file: github-stats.svg
+          hide-border: true
+          image-file: github-stats.svg
+          fail-on-error: false
