@@ -14,14 +14,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          curl -sL "https://api.github.com/users/Christopher-Sch-dev" -o /tmp/u.json
-          curl -sL "https://api.github.com/users/Christopher-Sch-dev/repos?per_page=100" -o /tmp/r.json
-          echo "REPOS=$(jq -r '.public_repos' /tmp/u.json)" >> $GITHUB_ENV
-          echo "STARS=$(jq '[.[] | select(.fork == false) | .stargazers_count] | add // 0' /tmp/r.json)" >> $GITHUB_ENV
-          echo "FORKS=$(jq '[.[] | select(.fork == false) | .forks_count] | add // 0' /tmp/r.json)" >> $GITHUB_ENV
-          echo "FOLW=$(jq -r '.followers' /tmp/u.json)" >> $GITHUB_ENV
-          echo "FOLG=$(jq -r '.following' /tmp/u.json)" >> $GITHUB_ENV
-      - run: |
+          gh api users/Christopher-Sch-dev --jq '.public_repos, .followers, .following' > /tmp/stats.txt
+          gh api users/Christopher-Sch-dev/repos --paginate --jq '[.[] | select(.fork == false) | .stargazers_count] | add // 0' > /tmp/stars.txt
+          gh api users/Christopher-Sch-dev/repos --paginate --jq '[.[] | select(.fork == false) | .forks_count] | add // 0' > /tmp/forks.txt
+          REPOS=$(sed -n '1p' /tmp/stats.txt)
+          FOLW=$(sed -n '2p' /tmp/stats.txt)
+          FOLG=$(sed -n '3p' /tmp/stats.txt)
+          STARS=$(cat /tmp/stars.txt)
+          FORKS=$(cat /tmp/forks.txt)
           cat > github-stats.svg << SVGEOF
           <svg xmlns="http://www.w3.org/2000/svg" width="500" height="220" viewBox="0 0 500 220">
             <rect width="500" height="220" fill="#0d0d0f" rx="10"/>
