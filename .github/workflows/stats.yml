@@ -13,10 +13,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: cicirello/user-statistician@main
+      - uses: lowlighter/metrics@latest
         with:
-          custom-title: 'Almas — Stats'
-          colors: dark
-          hide-border: true
-          image-file: github-stats.svg
-          fail-on-error: false
+          filename: github-stats.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          base: header, activity, community, repositories, metadata
+          base_indepth: yes
+          plugin_languages: yes
+          plugin_languages_indepth: yes
+          plugin_languages_limit: 6
+          plugin_habits: yes
+          plugin_habits_charts: yes
+          config_timezone: America/Santiago
+          config_display: regular
