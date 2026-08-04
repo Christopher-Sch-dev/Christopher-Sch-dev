@@ -102,6 +102,18 @@
 
 <br>
 
+## 🏆 Almas — Stats
+
+<p align="center">
+  <img src="github-stats.svg" alt="GitHub Stats" width="500">
+</p>
+
+<br>
+
+---
+
+<br>
+
 ## 📜 Las crónicas — Qué construyo
 
 Proyectos reales en producción, con su código abierto para quien quiera aprender. Cada uno es una historia: qué hace, cómo está hecho y qué demuestra.
