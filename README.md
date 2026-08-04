@@ -67,13 +67,33 @@
   <img src="https://img.shields.io/badge/TypeScript-3178c6?style=for-the-badge&logo=typescript&logoColor=white&labelColor=0d0d0f" alt="TypeScript">
   &nbsp;
   <img src="https://img.shields.io/badge/Python-3776ab?style=for-the-badge&logo=python&logoColor=white&labelColor=0d0d0f" alt="Python">
+  &nbsp;
+  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white&labelColor=0d0d0f" alt="Java">
 </p>
 <p align="center">
+  <img src="https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=spring&logoColor=white&labelColor=0d0d0f" alt="Spring Boot">
+  &nbsp;
   <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white&labelColor=0d0d0f" alt="Node.js">
   &nbsp;
   <img src="https://img.shields.io/badge/Vite-646cff?style=for-the-badge&logo=vite&logoColor=white&labelColor=0d0d0f" alt="Vite">
   &nbsp;
-  <img src="https://img.shields.io/badge/AI_Agents-Gemini-8b0000?style=for-the-badge&labelColor=0d0d0f" alt="AI Agents">
+  <img src="https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white&labelColor=0d0d0f" alt="PostgreSQL">
+</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&logo=cloudflare&logoColor=white&labelColor=0d0d0f" alt="Cloudflare">
+  &nbsp;
+  <img src="https://img.shields.io/badge/Google_Cloud_Run-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white&labelColor=0d0d0f" alt="Google Cloud Run">
+  &nbsp;
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white&labelColor=0d0d0f" alt="Docker">
+  &nbsp;
+  <img src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white&labelColor=0d0d0f" alt="Vercel">
+</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Gemini_API-8B0000?style=for-the-badge&logo=googlegemini&logoColor=white&labelColor=0d0d0f" alt="Gemini API">
+  &nbsp;
+  <img src="https://img.shields.io/badge/Hermes_Agent-8B0000?style=for-the-badge&labelColor=0d0d0f" alt="Hermes Agent">
+  &nbsp;
+  <img src="https://img.shields.io/badge/OpenCode-8B0000?style=for-the-badge&labelColor=0d0d0f" alt="OpenCode">
 </p>
 
 <br>
