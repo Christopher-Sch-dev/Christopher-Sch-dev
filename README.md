@@ -41,6 +41,14 @@
   <a href="https://github.com/Christopher-Sch-dev">
     <img src="https://img.shields.io/badge/GitHub-Perfil-a8a8a8?style=flat-square&logo=github&logoColor=white&labelColor=0d0d0f" alt="GitHub">
   </a>
+  &nbsp;&nbsp;
+  <a href="https://www.instagram.com/chris.sch.dev/">
+    <img src="https://img.shields.io/badge/Instagram-%40chris.sch.dev-e4405f?style=flat-square&logo=instagram&logoColor=white&labelColor=0d0d0f" alt="Instagram">
+  </a>
+  &nbsp;&nbsp;
+  <a href="https://www.tiktok.com/@chris.sch.dev">
+    <img src="https://img.shields.io/badge/TikTok-%40chris.sch.dev-ff0050?style=flat-square&logo=tiktok&logoColor=white&labelColor=0d0d0f" alt="TikTok">
+  </a>
 </p>
 
 <br>
