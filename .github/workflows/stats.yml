@@ -14,9 +14,30 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Generate stats SVG
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 .github/scripts/generate-stats.py
+        run: |
+          curl -sL "https://api.github.com/users/Christopher-Sch-dev" -o /tmp/u.json
+          curl -sL "https://api.github.com/users/Christopher-Sch-dev/repos?per_page=100" -o /tmp/r.json
+          REPOS=$(jq -r '.public_repos' /tmp/u.json)
+          FOLW=$(jq -r '.followers' /tmp/u.json)
+          FOLG=$(jq -r '.following' /tmp/u.json)
+          STARS=$(jq '[.[] | select(.fork == false) | .stargazers_count] | add // 0' /tmp/r.json)
+          FORKS=$(jq '[.[] | select(.fork == false) | .forks_count] | add // 0' /tmp/r.json)
+          cat > github-stats.svg << SVGEOF
+          <svg xmlns="http://www.w3.org/2000/svg" width="500" height="220" viewBox="0 0 500 220">
+            <rect width="500" height="220" fill="#0d0d0f" rx="10"/>
+            <text x="250" y="35" text-anchor="middle" fill="#ff8c00" font-size="20" font-weight="bold" font-family="system-ui">Almas — Stats</text>
+            <text x="30" y="75" fill="#a8a8a8" font-size="14" font-family="system-ui">Repositorios publicos</text>
+            <text x="470" y="75" text-anchor="end" fill="#ff8c00" font-size="14" font-weight="bold" font-family="system-ui">${REPOS}</text>
+            <text x="30" y="105" fill="#a8a8a8" font-size="14" font-family="system-ui">Estrellas totales</text>
+            <text x="470" y="105" text-anchor="end" fill="#ff8c00" font-size="14" font-weight="bold" font-family="system-ui">${STARS}</text>
+            <text x="30" y="135" fill="#a8a8a8" font-size="14" font-family="system-ui">Forks totales</text>
+            <text x="470" y="135" text-anchor="end" fill="#ff8c00" font-size="14" font-weight="bold" font-family="system-ui">${FORKS}</text>
+            <text x="30" y="165" fill="#a8a8a8" font-size="14" font-family="system-ui">Seguidores</text>
+            <text x="470" y="165" text-anchor="end" fill="#ff8c00" font-size="14" font-weight="bold" font-family="system-ui">${FOLW}</text>
+            <text x="30" y="195" fill="#a8a8a8" font-size="14" font-family="system-ui">Siguiendo</text>
+            <text x="470" y="195" text-anchor="end" fill="#ff8c00" font-size="14" font-weight="bold" font-family="system-ui">${FOLG}</text>
+          </svg>
+          SVGEOF
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
