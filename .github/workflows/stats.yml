@@ -13,13 +13,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: cicirello/user-statistician@v1
+      - uses: cicirello/user-statistician@main
         with:
           custom_title: 'Almas — Stats'
-          custom_header_bg_color: '0d0d0f'
-          custom_header_text_color: 'ff8c00'
-          custom_content_bg_color: '0d0d0f'
-          custom_content_text_color: 'a8a8a8'
-          custom_icon_color: '8b0000'
+          colors: dark
           hide_border: true
-          output_file: github-stats.svg
+          image_file: github-stats.svg
